@@ -7,15 +7,29 @@ const pages = readdirSync("dist", { recursive: true }).filter((p) =>
   p.endsWith(".html"),
 );
 assert.equal(pages.length, data.cases.length + 7);
+const base = "/paper-broadside/";
 for (const p of pages) {
-  for (const [, url] of read(p).matchAll(/(?:href|src|action)="(\/[^"]*)"/g)) {
-    assert(url.startsWith("/paper-broadside/"), url);
-    const path = url.split(/[?#]/)[0].slice("/paper-broadside/".length);
+  const url = new URL(
+    base + (p.endsWith("/index.html") ? p.slice(0, -"index.html".length) : p),
+    "https://example.invalid",
+  );
+  for (const [, raw] of read(p).matchAll(/(?:href|src|action)="([^"]*)"/g)) {
+    if (
+      !raw ||
+      raw.startsWith("#") ||
+      /^(?:[a-z][a-z0-9+.-]*:|\/\/)/i.test(raw)
+    )
+      continue;
+    const path = new URL(raw, url).pathname;
+    assert(path.startsWith(base), p + ": " + raw);
+    const target = decodeURIComponent(path.slice(base.length));
     assert(
       existsSync(
-        "dist/" + path + (path.endsWith("/") || !path ? "index.html" : ""),
+        "dist/" +
+          target +
+          (target.endsWith("/") || !target ? "index.html" : ""),
       ),
-      url,
+      p + ": " + raw,
     );
   }
 }

@@ -40,7 +40,7 @@
 - 按[数据模型](https://github.com/stlin256/paper-broadside/tree/main/schema)在 data/cases、data/evidence、data/events 新建 JSON 对象或数组。新案件填 scope 为「泛 AI」或「跨领域」，使用 DOI 或 paperUrl 稳定链接。预印本标注版本与发布日期。
 - 草稿可预留 PIR-年份-000000、EVID-000000、EVT-000000，合入前由维护者分配唯一编号并同步 caseId 与 parents。每案至少一条来源。反证链接所挑战的证据，同源材料共享 group。独立复现须有依据，不能自行把未核验结果标为人工已复核。
 - 作者回应填写 response，外部导入填写 imported。评估调整追加事件，写明旧值、新值、证据编号和理由，更新 updated。出版变更单列带 status 的事件。解决任务要填 resolved 和 answer。
-- 自动校验核对格式、引用及构建，不能代替内容审查。新投稿须确认有权按 [MITNC-1.0（No Claude）](LICENSE) 提供原创代码和文档、按 [CC BY 4.0](DATA-LICENSE.md) 提供原创数据。请在 PR 中确认对应授权。第三方材料保留原许可。
+- 自动校验核对格式、引用及构建，不能代替内容审查。新投稿须确认有权按 [MITNC-1.0（No Claude）](https://github.com/stlin256/paper-broadside/blob/main/LICENSE) 提供原创代码和文档、按 [CC BY 4.0](https://github.com/stlin256/paper-broadside/blob/main/DATA-LICENSE.md) 提供原创数据。请在 PR 中确认对应授权。第三方材料保留原许可。
 
 ## 给互动卡配图
 
